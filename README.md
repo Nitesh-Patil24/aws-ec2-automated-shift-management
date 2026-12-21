@@ -2,16 +2,16 @@
 
 ### Intelligent EC2 Lifecycle Automation Based on Developer Working Shifts
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/AWS-Cloud%20Automation-orange?style=for-the-badge&logo=amazonaws](https://img.shields.io/badge/AWS-Cloud%20Automation-orange?style=for-the-badge\&logo=amazonaws)" />
-&#x20; \<img src="[https://img.shields.io/badge/Python-Boto3-blue?style=for-the-badge&logo=python](https://img.shields.io/badge/Python-Boto3-blue?style=for-the-badge\&logo=python)" />
-&#x20; \<img src="[https://img.shields.io/badge/Architecture-Serverless-green?style=for-the-badge](https://img.shields.io/badge/Architecture-Serverless-green?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)" />
-\</p>
+<p align="center">
+&#x20; <img src="[https://img.shields.io/badge/AWS-Cloud%20Automation-orange?style=for-the-badge&logo=amazonaws](https://img.shields.io/badge/AWS-Cloud%20Automation-orange?style=for-the-badge\&logo=amazonaws)" />
+&#x20; <img src="[https://img.shields.io/badge/Python-Boto3-blue?style=for-the-badge&logo=python](https://img.shields.io/badge/Python-Boto3-blue?style=for-the-badge\&logo=python)" />
+&#x20; <img src="[https://img.shields.io/badge/Architecture-Serverless-green?style=for-the-badge](https://img.shields.io/badge/Architecture-Serverless-green?style=for-the-badge)" />
+&#x20; <img src="[https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)" />
+</p>
 
-\<p align="center">
-&#x20; \<b>Automate Infrastructure. Optimize Resources. Reduce Operational Costs.\</b>
-\</p>
+<p align="center">
+&#x20; <b>Automate Infrastructure. Optimize Resources. Reduce Operational Costs.</b>
+</p>
 
 ---
 
