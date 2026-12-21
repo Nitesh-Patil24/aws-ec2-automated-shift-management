@@ -3,14 +3,14 @@
 ### Intelligent EC2 Lifecycle Automation Based on Developer Working Shifts
 
 <p align="center">
-&#x20; <img src="[https://img.shields.io/badge/AWS-Cloud%20Automation-orange?style=for-the-badge&logo=amazonaws](https://img.shields.io/badge/AWS-Cloud%20Automation-orange?style=for-the-badge\&logo=amazonaws)" />
-&#x20; <img src="[https://img.shields.io/badge/Python-Boto3-blue?style=for-the-badge&logo=python](https://img.shields.io/badge/Python-Boto3-blue?style=for-the-badge\&logo=python)" />
-&#x20; <img src="[https://img.shields.io/badge/Architecture-Serverless-green?style=for-the-badge](https://img.shields.io/badge/Architecture-Serverless-green?style=for-the-badge)" />
-&#x20; <img src="[https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)" />
+  <img src="https://img.shields.io/badge/AWS-Cloud%20Automation-orange?style=for-the-badge&logo=amazonaws" alt="AWS Cloud Automation" />
+  <img src="https://img.shields.io/badge/Python-Boto3-blue?style=for-the-badge&logo=python" alt="Python Boto3" />
+  <img src="https://img.shields.io/badge/Architecture-Serverless-green?style=for-the-badge" alt="Serverless Architecture" />
+  <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="MIT License" />
 </p>
 
 <p align="center">
-&#x20; <b>Automate Infrastructure. Optimize Resources. Reduce Operational Costs.</b>
+  <b>Automate Infrastructure. Optimize Resources. Reduce Operational Costs.</b>
 </p>
 
 ---
@@ -20,8 +20,8 @@
 - [Overview](#-overview)
 - [Business Problem](#-business-problem)
 - [Project Objectives](#-project-objectives)
-- [AWS Services](#-aws-services)
-- [Architecture](#-architecture)
+- [AWS Services](#-aws-services--technologies)
+- [Architecture](#-system-architecture)
 - [How It Works](#-how-it-works)
 - [Developer Shift Schedule](#-developer-shift-schedule)
 - [EC2 Tagging Strategy](#-ec2-tagging-strategy)
@@ -53,13 +53,13 @@ Organizations often assign dedicated EC2 instances to developers working in diff
 
 Managing these instances manually creates several operational challenges:
 
-| Challenge                             | Business Impact                       |
-| ------------------------------------- | ------------------------------------- |
-| Instances remain running after shifts | Unnecessary infrastructure costs      |
-| Manual start and stop operations      | Increased operational overhead        |
-| Different developer schedules         | Complex resource management           |
-| Hardcoded Instance IDs                | Difficult maintenance and scalability |
-| No centralized monitoring             | Reduced operational visibility        |
+| Challenge | Business Impact |
+|---|---|
+| Instances remain running after shifts | Unnecessary infrastructure costs |
+| Manual start and stop operations | Increased operational overhead |
+| Different developer schedules | Complex resource management |
+| Hardcoded Instance IDs | Difficult maintenance and scalability |
+| No centralized monitoring | Reduced operational visibility |
 
 ### 💡 Proposed Solution
 
@@ -82,22 +82,20 @@ Build a serverless automation system that identifies EC2 instances using tags an
 
 ## ☁️ AWS Services & Technologies
 
-| Service                   | Responsibility                          |
-| ------------------------- | --------------------------------------- |
-| **Amazon EC2**            | Hosts individual developer environments |
-| **AWS Lambda**            | Executes Python automation logic        |
-| **EventBridge Scheduler** | Triggers scheduled Lambda executions    |
-| **AWS IAM**               | Controls service permissions and access |
-| **Amazon CloudWatch**     | Collects logs and monitors execution    |
-| **Python / Boto3**        | Implements AWS automation               |
+| Service | Responsibility |
+|---|---|
+| **Amazon EC2** | Hosts individual developer environments |
+| **AWS Lambda** | Executes Python automation logic |
+| **EventBridge Scheduler** | Triggers scheduled Lambda executions |
+| **AWS IAM** | Controls service permissions and access |
+| **Amazon CloudWatch** | Collects logs and monitors execution |
+| **Python / Boto3** | Implements AWS automation |
 
 ---
 
 ## 🏗️ System Architecture
 
 The solution follows a serverless, event-driven architecture.
-
-\<p align="center">   \<img src="architecture/architecture-diagram.png" alt="AWS EC2 Automated Shift Management Architecture" width="100%" /> \</p>
 
 ### Architecture Components
 
@@ -118,11 +116,11 @@ The solution follows a serverless, event-driven architecture.
         EventBridge Scheduler
                  |
                  v
-          AWS Lambda
+           AWS Lambda
                  |
                  v
-       Identify EC2 Instances
-            Using Tags
+        Identify EC2 Instances
+             Using Tags
                  |
                  v
         Read Shift Configuration
@@ -130,15 +128,15 @@ The solution follows a serverless, event-driven architecture.
                  v
         Evaluate Working Schedule
                  |
-          +------+------+
-          |             |
-          v             v
-      Shift Active   Shift Ended
-          |             |
-          v             v
-      EC2 Start       EC2 Stop
-          |             |
-          +------+------+
+           +-----+-----+
+           |           |
+           v           v
+       Shift Active  Shift Ended
+           |           |
+           v           v
+        EC2 Start    EC2 Stop
+           |           |
+           +-----+-----+
                  |
                  v
           CloudWatch Logs
@@ -159,12 +157,12 @@ The solution follows a serverless, event-driven architecture.
 
 The system supports different working schedules for individual developers.
 
-| Developer   | Shift Start | Shift End |
-| ----------- | ----------- | --------- |
-| Developer-1 | 09:00 AM    | 06:00 PM  |
-| Developer-2 | 10:00 AM    | 07:00 PM  |
-| Developer-3 | 02:00 PM    | 11:00 PM  |
-| Developer-4 | 06:00 PM    | 03:00 AM  |
+| Developer | Shift Start | Shift End |
+|---|---|---|
+| Developer-1 | 09:00 AM | 06:00 PM |
+| Developer-2 | 10:00 AM | 07:00 PM |
+| Developer-3 | 02:00 PM | 11:00 PM |
+| Developer-4 | 06:00 PM | 03:00 AM |
 
 **Working Days:** Monday – Friday
 
@@ -178,15 +176,15 @@ The system supports different working schedules for individual developers.
 
 The automation uses EC2 tags instead of hardcoded instance identifiers.
 
-| Tag Key       | Example Value       | Description              |
-| ------------- | ------------------- | ------------------------ |
-| Project       | Shift-Automation    | Project identification   |
-| AutoStartStop | True                | Enables automation       |
-| Developer     | Developer-1         | Developer identification |
-| Shift         | Morning             | Shift classification     |
-| WorkDays      | MON,TUE,WED,THU,FRI | Working days             |
-| ShiftStart    | 09:00               | Shift starting time      |
-| ShiftEnd      | 18:00               | Shift ending time        |
+| Tag Key | Example Value | Description |
+|---|---|---|
+| Project | Shift-Automation | Project identification |
+| AutoStartStop | True | Enables automation |
+| Developer | Developer-1 | Developer identification |
+| Shift | Morning | Shift classification |
+| WorkDays | MON,TUE,WED,THU,FRI | Working days |
+| ShiftStart | 09:00 | Shift starting time |
+| ShiftEnd | 18:00 | Shift ending time |
 
 ### Why Tag-Based Management?
 
@@ -244,16 +242,16 @@ aws-ec2-automated-shift-management/
 
 Follow the implementation sequence below:
 
-| Step | Implementation                     | AWS Component |
-| ---- | ---------------------------------- | ------------- |
-| 01   | Launch developer instances         | EC2           |
-| 02   | Apply developer-specific tags      | EC2           |
-| 03   | Create execution role and policies | IAM           |
-| 04   | Develop automation logic           | Lambda        |
-| 05   | Configure scheduled execution      | EventBridge   |
-| 06   | Configure logging                  | CloudWatch    |
-| 07   | Test automation                    | EC2 + Lambda  |
-| 08   | Verify execution results           | CloudWatch    |
+| Step | Implementation | AWS Component |
+|---|---|---|
+| 01 | Launch developer instances | EC2 |
+| 02 | Apply developer-specific tags | EC2 |
+| 03 | Create execution role and policies | IAM |
+| 04 | Develop automation logic | Lambda |
+| 05 | Configure scheduled execution | EventBridge |
+| 06 | Configure logging | CloudWatch |
+| 07 | Test automation | EC2 + Lambda |
+| 08 | Verify execution results | CloudWatch |
 
 📚 Refer to the [Deployment Guide](docs/deployment-guide.md).
 
@@ -261,14 +259,14 @@ Follow the implementation sequence below:
 
 ## 📊 Expected Results
 
-| Scenario              | Expected EC2 State     |
-| --------------------- | ---------------------- |
-| Before assigned shift | Stopped                |
-| During assigned shift | Running                |
-| After assigned shift  | Stopped                |
-| Saturday and Sunday   | No scheduled operation |
+| Scenario | Expected EC2 State |
+|---|---|
+| Before assigned shift | Stopped |
+| During assigned shift | Running |
+| After assigned shift | Stopped |
+| Saturday and Sunday | No scheduled operation |
 
-**Success Criteria**
+### Success Criteria
 
 - Automatic EC2 lifecycle management.
 - Correct shift-based execution.
@@ -324,10 +322,10 @@ This project is licensed under the [MIT License](LICENSE).
 
 ---
 
-\<p align="center">
-&#x20; \<b>BEYOND MANUAL OPERATIONS. BUILD SMARTER CLOUD INFRASTRUCTURE.\</b>
-\</p>
+<p align="center">
+  <b>BEYOND MANUAL OPERATIONS. BUILD SMARTER CLOUD INFRASTRUCTURE.</b>
+</p>
 
-\<p align="center">
-&#x20; AWS Cloud Engineering | Automation | DevOps
-\</p>
+<p align="center">
+  AWS Cloud Engineering | Automation | DevOps
+</p>
