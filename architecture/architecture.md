@@ -15,7 +15,7 @@ management according to developer shift schedules.
 5. Amazon CloudWatch - Logs and monitoring.
 
 ## Execution Flow
-
+```
 EventBridge Scheduler
         |
         v
@@ -32,7 +32,7 @@ EventBridge Scheduler
         |
         v
  Amazon CloudWatch Logs
-
+```
 ## Configuration
 
 - Region: ap-south-1
